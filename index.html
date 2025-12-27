@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year Kittu</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(120deg, #ff6a88, #ff99ac);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.container {
+  text-align: center;
+  color: white;
+  animation: fadeIn 2s ease;
+  z-index: 10;
+  padding: 20px;
+  max-width: 90%;
+}
+
+h1 {
+  font-size: 2.5em;
+  animation: glow 1.5s infinite alternate;
+}
+
+#name {
+  font-size: 1.8em;
+  margin-top: 10px;
+  color: #fffacd;
+  border-right: 3px solid white;
+  padding-right: 5px;
+  display: inline-block;
+}
+
+.msg {
+  opacity: 0;
+  animation: showMsg 2s ease forwards;
+  font-size: 1.1em;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+.msg:nth-child(1) { animation-delay: 1s; }
+.msg:nth-child(2) { animation-delay: 3s; }
+.msg:nth-child(3) { animation-delay: 5s; }
+.msg:nth-child(4) { animation-delay: 7s; }
+.msg:nth-child(5) { animation-delay: 9s; }
+.msg:nth-child(6) { animation-delay: 11s; }
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff; }
+  to { text-shadow: 0 0 30px gold; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes showMsg {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(-100px) rotate(0deg); }
+  to { transform: translateY(100vh) rotate(360deg); }
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 4s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-100px); opacity: 0; }
+}
+
+#from {
+  margin-top: 20px;
+  font-size: 1.1em;
+  color: #fffacd;
+  border-right: 2px solid white;
+  display: inline-block;
+  padding-right: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/30/audio_4f8d7b7a91.mp3">
+</audio>
+
+<div class="container">
+  <h1>🎆 Happy New Year 2026 🎆</h1>
+  <div id="name"></div>
+
+  <p class="msg">
+    Hum perfect nahi hain,  
+    par Kittu tumhara saath meri life ko real aur strong bana deta hai 🤍
+  </p>
+
+  <p class="msg">
+    Jab main khud se hi lad rahi hoti hoon,  
+    tum bina lecture diye bas saath reh jaati ho —  
+    aur wahi mere liye kaafi hota hai 🫂
+  </p>
+
+  <p class="msg">
+    Tum meri har awkward silence samajh leti ho,  
+    aur meri har baat ko bina judge kiye sunn leti ho ✨
+  </p>
+
+  <p class="msg">
+    Shayad hum hamesha same jagah, same phase me na ho,  
+    par dil ke ek kone me tum hamesha wahi rehti ho 🤍
+  </p>
+
+  <p class="msg">
+    Is New Year main koi badi promise nahi kar rahi,  
+    bas itna kehna hai — main tumhare saath hoon,  
+    aaj bhi… aur kal bhi 💖
+  </p>
+
+  <p class="msg">
+    Thodi si pagalpanti, thodi si ladaai,  
+    aur bahut saari yaadein —  
+    meri Kittu, tu meri constant hai 🥹💫
+  </p>
+
+  <div id="from"></div>
+</div>
+
+<script>
+const text = "Kittu 💖";
+let index = 0;
+function typeName() {
+  if (index < text.length) {
+    document.getElementById("name").innerHTML += text.charAt(index);
+    index++;
+    setTimeout(typeName, 120);
+  }
+}
+typeName();
+
+const signText = "— From Muskan 🤍";
+let s = 0;
+function typeSign() {
+  if (s < signText.length) {
+    document.getElementById("from").innerHTML += signText.charAt(s);
+    s++;
+    setTimeout(typeSign, 120);
+  }
+}
+setTimeout(typeSign, 12000);
+
+for (let i = 0; i < 60; i++) {
+  let c = document.createElement("div");
+  c.className = "confetti";
+  c.style.left = Math.random() * 100 + "vw";
+  c.style.background = `hsl(${Math.random() * 360},100%,50%)`;
+  c.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(c);
+}
+
+setInterval(() => {
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "💖";
+  h.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 4000);
+}, 300);
+</script>
+
+</body>
+  </html>
